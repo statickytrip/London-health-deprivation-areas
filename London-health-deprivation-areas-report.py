@@ -9,7 +9,7 @@ def _(mo):
     mo.md(r"""
     # Data Analysis Assessment 1:  
     # Identifying London areas for health intervention
-    ## Catriona Forrest
+    Catriona Forrest
     """)
 
 
@@ -47,7 +47,7 @@ def _(mo):
     mo.md(r"""
     ## Datasets
     This analysis uses the English indices of deprivation 2025 by the UK Government, sourced via https://deprivation.communities.gov.uk
-    It was downloaded as a subset of the data to include health and overall deprivation for local authorities in England, then with the same markers for their LSOAs
+    It was downloaded as a subset of the data to include health and overall deprivation for local authorities in England, then with the same markers for their LSOAs.
 
     LSOAs (Lower layer super output area) are small areas that contain between 400 and 1,200 households, typically representing 1,000 - 3,000 people, defined by the Office of National Statistics (ONS). This data uses 2021 LSOAs. For details https://www.ons.gov.uk/methodology/geography/ukgeographies/censusgeographies/census2021geographies
 
@@ -73,13 +73,11 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    I loaded the data for all Local Authorities in England. The columns given were LA Code, name, IMD and Health Deprivation and Disability Rank (HDDR). These were the unedited columns given when selecting IMD and health from the original dataset). There were no null values to clean and 296 entries.
+    I loaded the data for all Local Authorities in England. The columns given were LA Code, name, IMD and Health Deprivation and Disability Rank (HDDR). These were the unedited columns given when selecting IMD and health from the original dataset. There were no null values to clean and 296 entries.
 
-    I chose to include IMD (Index of Multiple Deprivation) rank as a context variable to create a sense-check against the single Health Deprivation and Disability Rank. The link between poor health and socio-economic factors has been well established. https://fingertips.phe.org.uk/profile/wider-determinants
+    I chose to include IMD (Index of Multiple Deprivation) rank as a context variable to create a sense-check against the single Health Deprivation and Disability Rank. The link between poor health and socio-economic factors has been well established. https://fingertips.phe.org.uk/profile/wider-determinants If there is low health deprivation but high general deprivation, or vice versa, this would flag up a mismatch that warrants investigation when considering the most health-inpoverished borough to target. Additionally, it can help aid decision making where health deprivation may be similar by rank but more deprived by IMD in different areas.
 
-    If there is low health deprivation but high general deprivation, or vice versa, this would flag up a mismatch that warrants investigation when considering the most health-inpoverished borough to target. Additionally it can help aid decision making where health deprivation may be similar by rank but more deprived by IMD in different areas.
-
-    IMD is directly linked to HDDR. It combines: Income Deprivation: 22.5%, Employment Deprivation: 22.5%, Health and Disability Deprivation: 13.5%, Education, Skills and Training Deprivation: 13.5%, Crime Deprivation: 9.3%, Barriers to Housing and Services Deprivation: 9.3% and Living Environment Deprivation: 9.3%. Sourc: https://deprivation.communities.gov.uk/glossary#iod
+    IMD is directly linked to HDDR in the English indices of deprivation. It combines: Income Deprivation: 22.5%, Employment Deprivation: 22.5%, Health and Disability Deprivation: 13.5%, Education, Skills and Training Deprivation: 13.5%, Crime Deprivation: 9.3%, Barriers to Housing and Services Deprivation: 9.3% and Living Environment Deprivation: 9.3%. Source: https://deprivation.communities.gov.uk/glossary#iod
     """)
 
 
@@ -120,7 +118,7 @@ def _(df_LSOA):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    I dropped the Local Authority code and name as they were not needed and sorted values by Health Deprivation and Disability Ranking to find the five most health-deprived LSOAs in Hackney.
+    I dropped the Local Authority code and name as they were not needed and sorted values by Health Deprivation and Disability Ranking to find the most health-deprived LSOAs in Hackney.
     """)
 
 
@@ -146,7 +144,7 @@ def _(df_LSOA_clean):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    After identifying appropriate LSOAS for health intervention, I move to the shape file (Hackney.shp) in order to create a visual map of these areas, which relies on cordinates, as seen under the geometry heading. The other files needed for this can be found on the github under data > Hackney-LSOA-shape folder.
+    I used the shape file (Hackney.shp) to create a visual map of key LSOAs, which relies on cordinates, as seen under the geometry heading. The other files needed for this visualisation can be found on the github under data > Hackney-LSOA-shape folder.
     """)
 
 
@@ -163,7 +161,7 @@ def _(lsoas_map):
 @app.cell(hide_code=True)
 def results(mo):
     mo.md(r"""
-    ## Results
+    # Results
 
     # 1. Hackney is the most health-deprived borough in London
     """)
@@ -174,7 +172,7 @@ def _(mo):
     mo.md(r"""
     Hackney is the most health deprived London borough, with a Health Deprivation and Disability Rank of 32 (of 295 total Local Authorities in England).
 
-    This is twice the deprivation ranking of the next two London boroughs, Islington and Tower Hamlets, at 64 and 65 respectively.
+    This is half the deprivation ranking of the next two London boroughs, Islington and Tower Hamlets, at 64 and 65 respectively.
     """)
 
 
@@ -193,7 +191,7 @@ def _(df_Lon_LA, px):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Put in context with their IMD rank, Hackney has an IMD rank of 10, whereas Tower Hamlets has twice that at 20, and Islington almost four times that at 39.
+    To put health deprivation in context with socio-economic deprivation, Hackney has an IMD rank of 10, whereas Tower Hamlets has twice that at 20, and Islington almost four times that at 39.
 
     The next most health-deprived borough is Barking and Dagenham at 77, with an IMD of 9 - 1 less than Hackney.
     """)
@@ -208,7 +206,7 @@ def _(df_Lon_LA, px):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    As there is such a large difference between the most health deprived borough and the second, third and fourth deprived boroughs, backed up by almost the lowest IMD, Hackney is recommended as the target borough for health intervention.
+    As there is such a large difference between the most health deprived borough and the second, third and fourth most health deprived boroughs, backed up by almost the lowest IMD, Hackney is recommended as the target borough for health intervention.
 
     If an alternative was required, Tower Hamlets might be considered more appropriate than Islington, as despite having 65 versus 64 Health Deprivation ranking, Tower Hamlets has almost twice the overall deprivation ranking next to Islington.
     """)
@@ -217,14 +215,14 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 2. Health deprivation varies widely within the boundaries of Hackney
+    # 2. Health deprivation varies widely within the boundaries of Hackney
     """)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Hackney is not monolith. As the charts below show, although LSOAs cluster towards lower HDDR and IMD there are still many LSOAs ranked as much more affluent within the borough.
+    Hackney is not monolith. As the charts below show, although Hackney LSOAs cluster towards lower HDDR and IMD there are still many LSOAs ranked as much more affluent within the borough.
     """)
 
 
@@ -235,15 +233,9 @@ def _(df_LSOA_clean, sns):
     sns.histplot(data=df_LSOA_clean[["Health Deprivation and Disability Rank","Index of Multiple Deprivation (IMD) Rank"]])
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    LSOAs blocked by area
-    """)
-
-
 @app.cell
 def _(df_LSOA_clean, px):
+    # LSOAs IN HACKNEY
     fig10 = px.histogram(df_LSOA_clean, x="Health Deprivation and Disability Rank", color="LSOA name (2021)",opacity=0.75)
     fig10
 
@@ -251,7 +243,7 @@ def _(df_LSOA_clean, px):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The lowest LSOAs all have HDDR rankings of below 2k (<1,878), whereas the median sits at over 8k (8,326). Although classed as an outlier, the highest within the borough extends to as much as 30k.
+    The lowest Hackney LSOAs all have HDDR rankings of below 2k (<1,878), whereas the median sits at over 8k (8,326). Although classed as an outlier, the highest within the borough extends to as much as 30k.
     """)
 
 
@@ -263,7 +255,7 @@ def _(df_LSOA_clean):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 3. Therefore we recommend targeting these specific LSOAs within Hackney
+    # 3. Therefore we recommend targeting specific LSOAs within Hackney
     """)
 
 
@@ -314,15 +306,15 @@ def _(mo):
 
     This analysis uses an up to date (2025) and reliable data source for its analysis, but it could be extended to include other data sources.
 
-    The analysis could look more in depth at the IMD markers that make up the baseline IMD. It could consider other LSOAs with regards to HDDR in the context of key health deprived boroughs or London-wide.
+    The analysis could look more in depth at the IMD markers that make up the baseline IMD for a fuller picture of individual areas. It could consider other the HDDR of other LSOAs in key health deprived boroughs or London-wide.
 
     It assesses health deprivation in general, but not the specific health challenges that are facing Hackney, and the gaps it faces. Further analysis into this area would be useful.
 
     As well as health specific knowledge, local specific knowledge with regards to services and context would be important to learn. What services already exist? Are their barriers to local population, such as language barriers, to access healthcare?
 
-    This would be especially important if going ahead with the targeted areas. For example one area has a hospital and other outreach services - this could be helpful or distract depending on the intervention.
+    This would be especially important if going ahead with the targeted areas. For example one area has a hospital and other outreach services - this could be helpful or unhelpful depending on the intervention.
 
-    Further analysis from this report could include the creation of a LSOA Hackney specific health deprivation map to aid in LSOA targeting if key LSOAs are not appropriate.
+    Further analysis from this report could include the creation of a LSOA Hackney specific health deprivation map to aid in area targeting if key LSOAs are not appropriate.
     """)
 
 
@@ -331,11 +323,7 @@ def _(mo):
     mo.md(r"""
     ## AI use
 
-    Researcher used AI to help identify relevant and trustworthy datasets to explore health inequality in London.
-
-    Researcher wanted to illustrate LSOA areas and used AI to identify and work with the geopandas module and locate shape files as a necessary tool to map the LSOAs.
-
-    Researcher used AI to provide suggestions for structuring the report.
+    I used AI to help identify relevant and trustworthy datasets to explore health inequality in London, identify and work with the geopandas module and for some basic structuring of the text.
     """)
 
 

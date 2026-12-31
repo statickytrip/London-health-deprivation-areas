@@ -2,7 +2,7 @@
 
 An exploratory data analysis project (Data Analysis Assessment 1) identifying the London borough and local areas most in need of health intervention, using the English Indices of Deprivation 2025.
 
-Summary below - for visualisations and full details consult London Health Deprivation Areas report - html version for quick access. For full functionality, open the py file with marimo by forking the repo and running " marimo run London-health-deprivation-areas-report.py "in the terminal. 
+Summary below - for visualisations and full details consult London Health Deprivation Areas report - html version for quick access. For full functionality, open the py file with marimo by cloning the repo and running " marimo run London-health-deprivation-areas-report.py "in the terminal. 
 
 ## Objective
 
