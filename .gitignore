@@ -1,0 +1,6 @@
+.venv/
+Drafts/
+__marimo__/
+__pycache__/
+*.pyc
+.env
