@@ -77,7 +77,7 @@ def _(mo):
 
     I chose to include IMD (Index of Multiple Deprivation) rank as a context variable to create a sense-check against the single Health Deprivation and Disability Rank. The link between poor health and socio-economic factors has been well established. https://fingertips.phe.org.uk/profile/wider-determinants
 
-    If there is low health deprivation but high general deprivation, or vice versa, this would flag up a mismatch that warrents investigation when considering the most health-inpoverished borough to target. Additionally it can help aid decision making where health deprivation may be similar by rank but more deprived by IMD in different areas.
+    If there is low health deprivation but high general deprivation, or vice versa, this would flag up a mismatch that warrants investigation when considering the most health-inpoverished borough to target. Additionally it can help aid decision making where health deprivation may be similar by rank but more deprived by IMD in different areas.
 
     IMD is directly linked to HDDR. It combines: Income Deprivation: 22.5%, Employment Deprivation: 22.5%, Health and Disability Deprivation: 13.5%, Education, Skills and Training Deprivation: 13.5%, Crime Deprivation: 9.3%, Barriers to Housing and Services Deprivation: 9.3% and Living Environment Deprivation: 9.3%. Sourc: https://deprivation.communities.gov.uk/glossary#iod
     """)
@@ -275,7 +275,7 @@ def _(df_LSOA_clean, px):
 
 @app.cell
 def _(df_LSOA_clean):
-    df_LSOA_clean.head(5)
+    df_LSOA_clean
 
 
 @app.cell(hide_code=True)
@@ -301,9 +301,9 @@ def _(lsoas_map):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    However all three of the top are close to one another, the first two in Hackney Central and the third in Homerton. The fifth one worth considering is further away, in Stamford Hill. The Homerton LSOA covers Homerton Hospital, which may or may not be helpful for the intervention. There's a significant jump between the first 12 LSOAs in the HDDD and the rest of the borough, so these 8 other areas could also be worth exploring.
+    However four of the top five are close to one another, the first two in Hackney Central and the third and forth in Homerton. The fifth one worth considering is further away, in Stamford Hill. The Homerton LSOA covers Homerton Hospital, which may or may not be helpful for the intervention.
 
-    Conversely below some of the most deprived LSOASs overall have HDDR as high as 4 (0001A, IMDR 1,212, Stamford Hill), HDDR 12k. The top ten most deprived by IMDR range from 1-4 - only two have 1. So I have lead with health indicators with reference to overall IMD for context, rather than placing them equally.
+    Given the cluster, we recommed circling in on this general area of Hackney, using the most deprived LSOAs as a guide.
     """)
 
 
